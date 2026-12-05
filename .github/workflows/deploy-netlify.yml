@@ -1,0 +1,57 @@
+# Manually triggered production deploy to https://sachinlalcp.netlify.app
+# Run it from the GitHub Actions tab ("Run workflow") or with:
+#   gh workflow run deploy-netlify.yml --ref main
+# Kept manual (no push trigger) so Netlify free-plan credits are only spent on intended releases.
+name: Deploy to Netlify
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: netlify-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: netlify
+      url: https://sachinlalcp.netlify.app
+    env:
+      NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+      NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+    steps:
+      - name: Check Netlify secrets are configured
+        run: |
+          if [ -z "$NETLIFY_AUTH_TOKEN" ] || [ -z "$NETLIFY_SITE_ID" ]; then
+            echo "::error::Set the NETLIFY_AUTH_TOKEN and NETLIFY_SITE_ID repository secrets before deploying."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Netlify serves the site from the domain root, unlike GitHub Pages (/personal-portfolio-sachin/).
+      - name: Build for Netlify
+        run: npm run build:netlify
+        env:
+          CI: true
+
+      - name: Deploy to production
+        run: >-
+          npx --yes netlify-cli@27.23.0 deploy
+          --dir=build
+          --prod
+          --no-build
+          --message "Deploy ${{ github.sha }} via GitHub Actions"
