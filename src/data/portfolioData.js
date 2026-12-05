@@ -1,7 +1,7 @@
 // Portfolio Configuration - Easy to customize for different people
 export const PERSONAL_INFO = {
   name: "Sachin Lal C P",
-  title: "Faculty in Hospital Administration & Human Resource Management",
+  title: "Head of Faculty & Soft Skills Trainer at Placementor Academy",
   email: "sachinlalcp@gmail.com",
   phone: "+919544149718",
   linkedin: "linkedin.com/in/sachinlalcp",
@@ -11,13 +11,26 @@ export const PERSONAL_INFO = {
   resumeFile: "/assets/resume/Sachin_2026.pdf" // Add actual resume file
 };
 
-export const PROFESSIONAL_SUMMARY = `Strategic professional transitioning from banking operations to healthcare administration and HR education. Faculty at CamerinSpark, developing industry-ready healthcare professionals through specialized training and mentorship programs. Combines analytical expertise with teaching excellence to bridge the gap between academic learning and industry requirements.`;
+export const PROFESSIONAL_SUMMARY = `Strategic professional who moved from banking operations into healthcare administration and HR education. Head of Faculty and Soft Skills Trainer at Placementor Academy, delivering soft skills, office administration, and digital marketing training across six branches and mentoring students in resume writing, LinkedIn optimization, and interview preparation. Combines analytical expertise with teaching excellence to bridge the gap between academic learning and industry requirements.`;
 
 export const WORK_EXPERIENCE = [
   {
+    title: "Head of Faculty",
+    company: "Placementor Academy",
+    period: "Apr 2026 – Present",
+    responsibilities: [
+      "Lead the faculty team at Placementor Academy",
+      "Deliver soft skills, office administration, and digital marketing training across six branches",
+      "Design and facilitate industry-oriented sessions on communication, personality development, and workplace readiness",
+      "Teach office administration and digital marketing fundamentals",
+      "Mentor students in resume writing, LinkedIn profile optimization, interview preparation, and career development",
+      "Collaborate with academic teams across branches to maintain consistent training standards"
+    ]
+  },
+  {
     title: "Faculty – Hospital Administration & Human Resource Management",
     company: "CamerinSpark (Indian Institute Of Upskill)",
-    period: "2024 – Present",
+    period: "2024 – Mar 2026",
     responsibilities: [
       "Develop and deliver curriculum for hospital administration and HR management courses",
       "Coordinate internship programs and placement drives with healthcare institutions",
@@ -77,6 +90,16 @@ export const EDUCATION = [
 ];
 
 export const SKILLS = [
+  "Soft Skills Training",
+  "Communication",
+  "Interpersonal Skills",
+  "Presentation Skills",
+  "Personality Development",
+  "Confidence Building",
+  "Active Listening",
+  "Interview Preparation",
+  "Resume Writing",
+  "Email & Business Communication",
   "Human Resource Management",
   "Hospital Administration", 
   "Curriculum Development",

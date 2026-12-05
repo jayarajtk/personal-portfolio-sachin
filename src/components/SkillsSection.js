@@ -7,6 +7,18 @@ const SkillsSection = () => {
 
   // Categorize skills for better organization
   const skillCategories = {
+    'Soft Skills': [
+      'Soft Skills Training',
+      'Communication',
+      'Interpersonal Skills',
+      'Presentation Skills',
+      'Personality Development',
+      'Confidence Building',
+      'Active Listening',
+      'Interview Preparation',
+      'Resume Writing',
+      'Email & Business Communication'
+    ],
     'Core Expertise': [
       'Human Resource Management',
       'Hospital Administration',
