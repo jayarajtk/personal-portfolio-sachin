@@ -7,12 +7,22 @@ export const PERSONAL_INFO = {
   linkedin: "linkedin.com/in/sachinlalcp",
   instagram: "instagram.com/its_sachinlal",
   location: "Kerala, India",
-  profileImage: "./assets/images/sachin-profile-pic.webp",
+  tagline: "Soft Skills Trainer · Personal Branding Mentor · Interview Skills Coach",
+  profileImage: process.env.PUBLIC_URL + "/assets/images/sachin-portrait.webp",
+  // Same photo with the background removed, layered in front of the hero's glass panel
+  profileCutout: process.env.PUBLIC_URL + "/assets/images/sachin-portrait-cutout.webp",
   // PUBLIC_URL prefix is needed because the site is served from /personal-portfolio-sachin/ on GitHub Pages
   resumeFile: process.env.PUBLIC_URL + "/assets/resume/Sachin_2026.pdf"
 };
 
 export const PROFESSIONAL_SUMMARY = `Soft Skills Trainer and Personal Branding Mentor who turns students into confident, workplace-ready professionals. As Head of Faculty at Placementor Academy, leads training delivery and quality standards across six branches, coaching students in communication, interview preparation, resume writing, and LinkedIn personal branding. Brings 3+ years of frontline banking and finance experience and a background as Hospital Administration and HRM faculty, so his training is grounded in real workplace expectations, not just theory.`;
+
+// Floating badges around the hero portrait
+export const HERO_HIGHLIGHTS = [
+  { icon: "Award", title: "Head of Faculty", subtitle: "Placementor Academy" },
+  { icon: "Users", title: "6 Branches", subtitle: "Training network" },
+  { icon: "Mic", title: "Interview Coach", subtitle: "Resume & LinkedIn" }
+];
 
 export const WORK_EXPERIENCE = [
   {

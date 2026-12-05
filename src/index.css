@@ -5,35 +5,208 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
   }
-  
+
   body {
     font-family: 'Inter', system-ui, sans-serif;
+    @apply bg-slate-50 text-slate-900 antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary-500 ring-offset-2 ring-offset-transparent;
   }
 }
 
 @layer components {
   .section-padding {
-    @apply py-16 px-4 md:px-8 lg:px-16;
+    @apply py-20 px-4 md:px-8 lg:px-16;
   }
-  
+
   .container-max {
     @apply max-w-7xl mx-auto;
   }
-  
+
+  /* Plain CSS gradients: Tailwind's `via-*` inside @apply emits a later rule that blanks the end colour. */
   .text-gradient {
-    @apply bg-gradient-to-r from-primary-600 to-primary-800 bg-clip-text text-transparent;
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(to right, #2563eb, #6366f1, #8b5cf6);
   }
-  
-  .card-shadow {
-    @apply shadow-lg hover:shadow-xl transition-shadow duration-300;
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/50 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-primary-700 shadow-sm backdrop-blur-md;
   }
-  
+
+  /* Frosted glass surface used by cards, nav and badges */
+  .glass {
+    @apply border border-white/70 bg-white/45 shadow-[0_8px_32px_rgba(30,64,175,0.10)] backdrop-blur-xl backdrop-saturate-150;
+  }
+
+  .glass-strong {
+    @apply border border-white/80 bg-white/65 shadow-[0_12px_40px_rgba(30,64,175,0.14)] backdrop-blur-2xl backdrop-saturate-150;
+  }
+
+  /* Dark tinted glass for highlight banners */
+  .glass-ink {
+    @apply relative overflow-hidden border border-white/15 text-white shadow-[0_20px_60px_rgba(67,56,202,0.35)] backdrop-blur-xl;
+    background-image: linear-gradient(to bottom right, rgba(29, 78, 216, 0.9), rgba(67, 56, 202, 0.9), rgba(109, 40, 217, 0.9));
+  }
+
+  .glass-card {
+    @apply glass rounded-3xl transition-shadow duration-300 hover:shadow-[0_16px_48px_rgba(30,64,175,0.16)];
+  }
+
+  .icon-bubble {
+    @apply flex items-center justify-center rounded-2xl bg-gradient-to-br from-primary-500 to-violet-500 text-white shadow-lg shadow-primary-500/30;
+  }
+
   .btn-primary {
-    @apply bg-primary-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-primary-700 transition-colors duration-200;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-primary-600 to-violet-600 px-6 py-3 font-semibold text-white shadow-lg shadow-primary-600/30 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary-600/40;
   }
-  
-  .btn-secondary {
-    @apply bg-secondary-800 text-white px-6 py-3 rounded-lg font-medium hover:bg-secondary-700 transition-colors duration-200;
+
+  .btn-glass {
+    @apply glass inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold text-slate-800 transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/70;
   }
+
+  .section-title {
+    @apply text-3xl font-extrabold text-slate-900 md:text-5xl;
+  }
+}
+
+/* ---------- Aurora background ---------- */
+.aurora-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  opacity: 0.55;
+  will-change: transform;
+  animation: aurora-drift 22s ease-in-out infinite alternate;
+}
+
+@keyframes aurora-drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(6vw, -4vh, 0) scale(1.12); }
+  100% { transform: translate3d(-4vw, 5vh, 0) scale(0.95); }
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(30, 64, 175, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 64, 175, 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 50% 30%, black 20%, transparent 75%);
+}
+
+/* ---------- 3D tilt ---------- */
+/* useTilt writes --rx/--ry (degrees) and --gx/--gy (glare position, %) on the element. */
+.tilt {
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tilt.is-tilting {
+  transition: transform 0.08s linear;
+}
+
+.tilt-glare {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, 0.55), transparent 55%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.tilt.is-tilting .tilt-glare {
+  opacity: 1;
+}
+
+.depth-1 { transform: translateZ(20px); }
+.depth-2 { transform: translateZ(45px); }
+.depth-3 { transform: translateZ(80px); }
+
+/* ---------- Hero 3D stage ---------- */
+.stage {
+  perspective: 1200px;
+}
+
+.stage-inner {
+  transform-style: preserve-3d;
+}
+
+.gyro {
+  transform-style: preserve-3d;
+  animation: gyro-spin 26s linear infinite;
+}
+
+.gyro-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(99, 102, 241, 0.35);
+  box-shadow: 0 0 40px rgba(99, 102, 241, 0.15), inset 0 0 30px rgba(255, 255, 255, 0.4);
+}
+
+.gyro-ring:nth-child(1) { transform: rotateX(72deg); }
+.gyro-ring:nth-child(2) { transform: rotateY(72deg); border-color: rgba(139, 92, 246, 0.35); }
+.gyro-ring:nth-child(3) { transform: rotateX(72deg) rotateY(60deg); border-color: rgba(37, 99, 235, 0.3); }
+
+@keyframes gyro-spin {
+  from { transform: rotateX(12deg) rotateY(0deg) rotateZ(8deg); }
+  to { transform: rotateX(12deg) rotateY(360deg) rotateZ(8deg); }
+}
+
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.95), rgba(165, 180, 252, 0.55) 35%, rgba(79, 70, 229, 0.55) 75%, rgba(49, 46, 129, 0.6));
+  box-shadow: inset -8px -10px 24px rgba(30, 27, 75, 0.35), 0 18px 40px rgba(79, 70, 229, 0.3);
+  animation: float-y 7s ease-in-out infinite;
+}
+
+.float-y {
+  animation: float-y 6s ease-in-out infinite;
+}
+
+@keyframes float-y {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -14px; }
+}
+
+.photo-sheen {
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.35) 45%, transparent 60%);
+  background-size: 250% 100%;
+  animation: sheen 7s ease-in-out infinite;
+}
+
+@keyframes sheen {
+  0%, 60% { background-position: 120% 0; }
+  100% { background-position: -40% 0; }
+}
+
+/* ---------- Scroll reveal ---------- */
+/* Uses `translate` (not `transform`) so it composes with .tilt on the same element. */
+.reveal {
+  opacity: 0;
+  translate: 0 28px;
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), translate 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  translate: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .aurora-blob, .gyro, .orb, .float-y, .photo-sheen { animation: none; }
+  .tilt, .reveal { transition: none; }
+  .reveal { opacity: 1; translate: none; }
 }

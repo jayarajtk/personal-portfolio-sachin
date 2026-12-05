@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { SKILLS } from '../data/portfolioData';
 import { Award, Users, Briefcase, BookOpen, CheckCircle } from 'lucide-react';
+import SectionHeader from './SectionHeader';
+import TiltCard from './TiltCard';
 
 const SkillsSection = () => {
   const [selectedCategory, setSelectedCategory] = useState('all');
@@ -50,107 +52,81 @@ const SkillsSection = () => {
 
   const getIcon = (skill) => {
     if (skillCategories['Core Expertise'].includes(skill)) {
-      return <Award className="text-primary-600" size={20} />;
+      return <Award className="text-primary-600" size={20} aria-hidden="true" />;
     } else if (skillCategories['Operations'].includes(skill)) {
-      return <Briefcase className="text-primary-600" size={20} />;
+      return <Briefcase className="text-primary-600" size={20} aria-hidden="true" />;
     } else if (skillCategories['Technical'].includes(skill)) {
-      return <CheckCircle className="text-primary-600" size={20} />;
+      return <CheckCircle className="text-primary-600" size={20} aria-hidden="true" />;
     } else {
-      return <BookOpen className="text-primary-600" size={20} />;
+      return <BookOpen className="text-primary-600" size={20} aria-hidden="true" />;
     }
   };
 
+  const summaryCards = [
+    { icon: Users, title: 'HR Focus', description: 'Expertise in HR operations and management' },
+    { icon: Briefcase, title: 'Operations', description: 'Strong background in banking & healthcare ops' },
+    { icon: BookOpen, title: 'Academic', description: 'Experienced in training & development' },
+    { icon: Award, title: 'Compliance', description: 'KYC and regulatory compliance expert' },
+  ];
+
+  const tabs = ['all', ...Object.keys(skillCategories)];
+
   return (
-    <section id="skills" className="section-padding bg-white">
+    <section id="skills" className="section-padding">
       <div className="container-max">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-            Professional <span className="text-gradient">Skills</span>
-          </h2>
-          <div className="w-24 h-1 bg-primary-600 mx-auto rounded-full"></div>
-        </div>
+        <SectionHeader eyebrow="Toolkit" title="Professional" highlight="Skills" />
 
         {/* Category Filter */}
-        <div className="flex flex-wrap justify-center gap-3 mb-12">
-          <button
-            onClick={() => setSelectedCategory('all')}
-            className={`px-6 py-2 rounded-full font-medium transition-all duration-200 ${
-              selectedCategory === 'all'
-                ? 'bg-primary-600 text-white shadow-lg'
-                : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-            }`}
-          >
-            All Skills
-          </button>
-          {Object.keys(skillCategories).map((category) => (
-            <button
-              key={category}
-              onClick={() => setSelectedCategory(category)}
-              className={`px-6 py-2 rounded-full font-medium transition-all duration-200 ${
-                selectedCategory === category
-                  ? 'bg-primary-600 text-white shadow-lg'
-                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-              }`}
-            >
-              {category}
-            </button>
-          ))}
+        <div className="reveal mb-12 flex justify-center">
+          <div className="glass flex max-w-full gap-1 overflow-x-auto rounded-full p-1.5" role="group" aria-label="Filter skills by category">
+            {tabs.map((category) => {
+              const active = selectedCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  onClick={() => setSelectedCategory(category)}
+                  aria-pressed={active}
+                  className={`shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition-all duration-300 md:px-5 ${
+                    active
+                      ? 'bg-gradient-to-r from-primary-600 to-violet-600 text-white shadow-md shadow-primary-600/30'
+                      : 'text-slate-600 hover:bg-white/60 hover:text-slate-900'
+                  }`}
+                >
+                  {category === 'all' ? 'All Skills' : category}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {/* Skills Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {getFilteredSkills().map((skill, index) => (
-            <div
-              key={index}
-              className="bg-gradient-to-br from-gray-50 to-white border border-gray-200 rounded-xl p-6 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1"
-            >
-              <div className="flex items-center space-x-3 mb-3">
-                <div className="flex-shrink-0">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {getFilteredSkills().map((skill) => (
+            <TiltCard key={skill} className="rounded-2xl px-5 py-4" max={10}>
+              <div className="depth-1 flex items-center gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/70 shadow-sm">
                   {getIcon(skill)}
-                </div>
-                <h3 className="text-lg font-semibold text-gray-900">
-                  {skill}
-                </h3>
+                </span>
+                <h3 className="font-semibold text-slate-900">{skill}</h3>
               </div>
-              <div className="w-full bg-gray-200 rounded-full h-2">
-                <div className="bg-gradient-to-r from-primary-500 to-primary-600 h-2 rounded-full" style={{ width: '85%' }}></div>
-              </div>
-            </div>
+            </TiltCard>
           ))}
         </div>
 
         {/* Skills Summary */}
-        <div className="mt-16 bg-gradient-to-r from-primary-50 to-secondary-50 rounded-2xl p-8">
-          <div className="grid md:grid-cols-4 gap-8 text-center">
-            <div>
-              <div className="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Users className="text-primary-600" size={32} />
+        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {summaryCards.map(({ icon: Icon, title, description }) => (
+            <TiltCard key={title} className="reveal p-7 text-center">
+              <div className="depth-2">
+                <div className="icon-bubble mx-auto mb-4 h-14 w-14">
+                  <Icon size={26} aria-hidden="true" />
+                </div>
+                <h4 className="mb-2 text-lg font-bold text-slate-900">{title}</h4>
+                <p className="text-slate-600">{description}</p>
               </div>
-              <h4 className="text-xl font-bold text-gray-900 mb-2">HR Focus</h4>
-              <p className="text-gray-600">Expertise in HR operations and management</p>
-            </div>
-            <div>
-              <div className="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Briefcase className="text-primary-600" size={32} />
-              </div>
-              <h4 className="text-xl font-bold text-gray-900 mb-2">Operations</h4>
-              <p className="text-gray-600">Strong background in banking & healthcare ops</p>
-            </div>
-            <div>
-              <div className="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <BookOpen className="text-primary-600" size={32} />
-              </div>
-              <h4 className="text-xl font-bold text-gray-900 mb-2">Academic</h4>
-              <p className="text-gray-600">Experienced in training & development</p>
-            </div>
-            <div>
-              <div className="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Award className="text-primary-600" size={32} />
-              </div>
-              <h4 className="text-xl font-bold text-gray-900 mb-2">Compliance</h4>
-              <p className="text-gray-600">KYC and regulatory compliance expert</p>
-            </div>
-          </div>
+            </TiltCard>
+          ))}
         </div>
       </div>
     </section>

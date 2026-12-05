@@ -9,11 +9,17 @@ import SkillsSection from './components/SkillsSection';
 // import GallerySection from './components/GallerySection'; // Hidden for now
 import ContactSection from './components/ContactSection';
 import Navigation from './components/Navigation';
+import AuroraBackground from './components/AuroraBackground';
+import useReveal from './hooks/useReveal';
+import { PERSONAL_INFO } from './data/portfolioData';
 import './index.css';
 
 function App() {
+  useReveal();
+
   return (
-    <div className="min-h-screen bg-white">
+    <div className="relative isolate min-h-screen">
+      <AuroraBackground />
       <Navigation />
       <main>
         <HeroSection />
@@ -26,8 +32,10 @@ function App() {
         {/* <GallerySection /> */}
         <ContactSection />
       </main>
-      <footer className="bg-secondary-900 text-white py-8 text-center">
-        <p>&copy; 2024 {process.env.REACT_APP_NAME || 'Sachin Lal C P'}. All rights reserved.</p>
+      <footer className="px-4 pb-28 pt-6 md:pb-10">
+        <div className="glass container-max rounded-full px-6 py-4 text-center text-sm text-slate-600">
+          &copy; {new Date().getFullYear()} {process.env.REACT_APP_NAME || PERSONAL_INFO.name}. All rights reserved.
+        </div>
       </footer>
     </div>
   );

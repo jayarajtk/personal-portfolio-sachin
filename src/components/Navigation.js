@@ -1,89 +1,176 @@
-import React, { useState, useEffect } from 'react';
-import { Menu, X, Instagram } from 'lucide-react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Home, User, Briefcase, GraduationCap, Target, Sparkles, Mail, Download } from 'lucide-react';
+import useActiveSection from '../hooks/useActiveSection';
+import downloadResume from '../utils/downloadResume';
+
+export const NAV_ITEMS = [
+  { id: 'home', label: 'Home', icon: Home },
+  { id: 'summary', label: 'About', icon: User },
+  { id: 'experience', label: 'Experience', icon: Briefcase },
+  { id: 'education', label: 'Education', icon: GraduationCap },
+  { id: 'focus-areas', label: 'Focus', icon: Target },
+  { id: 'skills', label: 'Skills', icon: Sparkles },
+  { id: 'contact', label: 'Contact', icon: Mail },
+];
+
+const SECTION_IDS = NAV_ITEMS.map((item) => item.id);
+
+const scrollToSection = (id) => {
+  const element = document.getElementById(id);
+  if (element) element.scrollIntoView({ behavior: 'smooth' });
+};
+
+/** Thin gradient bar at the top of the viewport showing how far the page has been read. */
+const ScrollProgress = () => {
+  const barRef = useRef(null);
+
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = max > 0 ? window.scrollY / max : 0;
+      if (barRef.current) barRef.current.style.transform = `scaleX(${progress})`;
+    };
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, []);
+
+  return (
+    <div className="fixed inset-x-0 top-0 z-[60] h-1" aria-hidden="true">
+      <div
+        ref={barRef}
+        className="h-full origin-left bg-gradient-to-r from-primary-500 via-indigo-500 to-violet-500"
+        style={{ transform: 'scaleX(0)' }}
+      />
+    </div>
+  );
+};
+
+const Brand = () => (
+  <button
+    type="button"
+    onClick={() => scrollToSection('home')}
+    className="flex items-center gap-2.5"
+    aria-label="Sachin Lal C P, back to top"
+  >
+    <span className="icon-bubble h-9 w-9 text-sm font-extrabold">SL</span>
+    <span className="hidden font-bold text-slate-900 lg:inline">Sachin Lal</span>
+  </button>
+);
+
+const DesktopNav = ({ activeId }) => {
+  const itemRefs = useRef({});
+  const [indicator, setIndicator] = useState({ left: 0, width: 0 });
+
+  useLayoutEffect(() => {
+    const measure = () => {
+      const el = itemRefs.current[activeId];
+      if (el) setIndicator({ left: el.offsetLeft, width: el.offsetWidth });
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [activeId]);
+
+  return (
+    <div className="relative hidden items-center md:flex">
+      <span
+        className="absolute inset-y-0 rounded-full bg-gradient-to-r from-primary-600 to-violet-600 shadow-md shadow-primary-600/30 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+        style={{ left: indicator.left, width: indicator.width }}
+        aria-hidden="true"
+      />
+      {NAV_ITEMS.map((item) => {
+        const active = item.id === activeId;
+        return (
+          <button
+            key={item.id}
+            type="button"
+            ref={(el) => {
+              itemRefs.current[item.id] = el;
+            }}
+            onClick={() => scrollToSection(item.id)}
+            aria-current={active ? 'true' : undefined}
+            className={`relative z-10 rounded-full px-3.5 py-2 text-sm font-semibold transition-colors duration-300 lg:px-4 ${
+              active ? 'text-white' : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            {item.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+};
+
+/** Thumb-reachable bottom dock on phones; the active item expands to show its label. */
+const MobileDock = ({ activeId }) => (
+  <nav
+    aria-label="Sections"
+    className="glass-strong fixed bottom-4 left-1/2 z-50 flex -translate-x-1/2 items-center gap-1 rounded-full p-1.5 md:hidden"
+  >
+    {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
+      const active = id === activeId;
+      return (
+        <button
+          key={id}
+          type="button"
+          onClick={() => scrollToSection(id)}
+          aria-label={label}
+          aria-current={active ? 'true' : undefined}
+          className={`flex h-11 items-center justify-center gap-1.5 rounded-full transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            active
+              ? 'bg-gradient-to-r from-primary-600 to-violet-600 px-3.5 text-white shadow-md shadow-primary-600/30'
+              : 'w-10 text-slate-600'
+          }`}
+        >
+          <Icon size={18} aria-hidden="true" />
+          {active && <span className="text-xs font-semibold">{label}</span>}
+        </button>
+      );
+    })}
+  </nav>
+);
 
 const Navigation = () => {
-  const [isOpen, setIsOpen] = useState(false);
+  const activeId = useActiveSection(SECTION_IDS);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const navItems = [
-    { label: 'Home', href: '#home' },
-    { label: 'About', href: '#summary' },
-    { label: 'Experience', href: '#experience' },
-    { label: 'Education', href: '#education' },
-    { label: 'Focus Areas', href: '#focus-areas' },
-    // { label: 'Achievements', href: '#achievements' }, // Hidden for now
-    { label: 'Skills', href: '#skills' },
-    // { label: 'Gallery', href: '#gallery' }, // Hidden for now
-    { label: 'Contact', href: '#contact' }
-  ];
-
-  const scrollToSection = (href) => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-    setIsOpen(false);
-  };
-
   return (
-    <nav id="main-navigation" className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-      scrolled ? 'bg-white shadow-lg' : 'bg-white/95 backdrop-blur-sm'
-    }`}>
-      <div id="nav-container" className="container-max">
-        <div id="nav-header" className="flex justify-between items-center h-16 px-4">
-          <div id="site-title" className="text-2xl font-bold text-gradient">
-            Sachin Lal's Space
-          </div>
-          
-          {/* Desktop Navigation */}
-          <div id="desktop-nav" className="hidden md:flex space-x-8">
-            {navItems.map((item) => (
-              <button
-                key={item.label}
-                onClick={() => scrollToSection(item.href)}
-                className="text-gray-700 hover:text-primary-600 transition-colors duration-200 font-medium"
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
-
-          {/* Mobile menu button */}
-          <button
-            id="mobile-menu-button"
-            onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden text-gray-700 hover:text-primary-600 transition-colors"
-          >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
+    <>
+      <ScrollProgress />
+      <header className="fixed inset-x-0 top-3 z-50 flex justify-center px-3 md:top-5">
+        <nav
+          id="main-navigation"
+          aria-label="Main"
+          className={`flex w-full max-w-5xl items-center justify-between gap-3 rounded-full px-2.5 py-2 transition-all duration-500 ${
+            scrolled ? 'glass-strong' : 'glass'
+          }`}
+        >
+          <Brand />
+          <DesktopNav activeId={activeId} />
+          <button type="button" onClick={downloadResume} className="btn-primary px-4 py-2 text-sm">
+            <Download size={16} aria-hidden="true" />
+            <span>Resume</span>
           </button>
-        </div>
-
-        {/* Mobile Navigation */}
-        {isOpen && (
-          <div id="mobile-nav" className="md:hidden bg-white border-t border-gray-200">
-            <div id="mobile-nav-items" className="px-4 py-2 space-y-1">
-              {navItems.map((item) => (
-                <button
-                  key={item.label}
-                  onClick={() => scrollToSection(item.href)}
-                  className="block w-full text-left px-3 py-2 text-gray-700 hover:text-primary-600 hover:bg-gray-50 rounded-md transition-colors duration-200 font-medium"
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-      </div>
-    </nav>
+        </nav>
+      </header>
+      <MobileDock activeId={activeId} />
+    </>
   );
 };
 

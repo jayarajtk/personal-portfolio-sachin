@@ -1,88 +1,72 @@
 import React from 'react';
 import { EDUCATION } from '../data/portfolioData';
 import { GraduationCap, Calendar, Building, Award, Star } from 'lucide-react';
+import SectionHeader from './SectionHeader';
+import TiltCard from './TiltCard';
 
-const EducationSection = () => {
-  return (
-    <section id="education" className="section-padding bg-gray-50">
-      <div id="education-container" className="container-max">
-        <div id="education-header" className="text-center mb-12">
-          <h2 id="education-title" className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-            <span className="text-gradient">Education</span>
-          </h2>
-          <div id="education-divider" className="w-24 h-1 bg-primary-600 mx-auto rounded-full"></div>
-        </div>
+const EducationSection = () => (
+  <section id="education" className="section-padding">
+    <div id="education-container" className="container-max">
+      <SectionHeader id="education-title" eyebrow="Learning" highlight="Education" />
 
-        <div id="education-grid" className="grid md:grid-cols-2 gap-8">
-          {EDUCATION.map((education, index) => (
-            <div
-              key={index}
-              id={`education-card-${index}`}
-              className="bg-white rounded-xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1"
-            >
-              <div id={`education-card-content-${index}`} className="flex items-start space-x-4">
-                <div id={`education-icon-wrapper-${index}`} className="flex-shrink-0">
-                  <div id={`education-icon-${index}`} className="w-12 h-12 bg-primary-100 rounded-full flex items-center justify-center">
-                    <GraduationCap className="text-primary-600" size={24} />
-                  </div>
+      <div id="education-grid" className="grid gap-8 md:grid-cols-2">
+        {EDUCATION.map((education, index) => (
+          <TiltCard key={education.degree} id={`education-card-${index}`} className="reveal p-7 md:p-8">
+            <div id={`education-card-content-${index}`} className="depth-1 flex items-start gap-5">
+              <div id={`education-icon-${index}`} className="icon-bubble h-12 w-12 shrink-0">
+                <GraduationCap size={24} aria-hidden="true" />
+              </div>
+              <div id={`education-details-${index}`} className="flex-1">
+                <h3 id={`education-degree-${index}`} className="mb-3 text-xl font-bold text-slate-900">
+                  {education.degree}
+                </h3>
+
+                <div id={`education-institution-${index}`} className="mb-2 flex items-center gap-2 text-slate-700">
+                  <Building size={16} className="text-primary-600" aria-hidden="true" />
+                  <span id={`education-institution-name-${index}`} className="font-medium">{education.institution}</span>
                 </div>
-                <div id={`education-details-${index}`} className="flex-1">
-                  <h3 id={`education-degree-${index}`} className="text-xl font-bold text-gray-900 mb-2">
-                    {education.degree}
-                  </h3>
-                  
-                  <div id={`education-institution-${index}`} className="flex items-center space-x-2 mb-2">
-                    <Building className="text-gray-500" size={16} />
-                    <span id={`education-institution-name-${index}`} className="text-gray-700 font-medium">
-                      {education.institution}
-                    </span>
-                  </div>
-                  
-                  <div id={`education-year-${index}`} className="flex items-center space-x-2 mb-3">
-                    <Calendar className="text-gray-500" size={16} />
-                    <span id={`education-year-text-${index}`} className="text-gray-600 text-sm">
-                      {education.year}
-                    </span>
-                  </div>
 
-                  {education.honors && (
-                    <div id={`education-honors-${index}`} className="flex items-center space-x-2 mb-3">
-                      <Star className="text-yellow-500" size={16} />
-                      <span id={`education-honors-text-${index}`} className="text-sm font-medium text-gray-700 bg-yellow-50 px-2 py-1 rounded">
-                        {education.honors}
-                      </span>
-                    </div>
-                  )}
-
-                  {education.achievements && (
-                    <div id={`education-achievements-${index}`} className="space-y-2">
-                      {education.achievements.map((achievement, idx) => (
-                        <div key={idx} id={`achievement-${index}-${idx}`} className="flex items-center space-x-2">
-                          <Award className="text-primary-600" size={14} />
-                          <span className="text-sm text-gray-600">
-                            {achievement}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  )}
+                <div id={`education-year-${index}`} className="mb-4 flex items-center gap-2 text-sm text-slate-500">
+                  <Calendar size={16} aria-hidden="true" />
+                  <span id={`education-year-text-${index}`}>{education.year}</span>
                 </div>
+
+                {education.honors && (
+                  <span
+                    id={`education-honors-${index}`}
+                    className="mb-4 inline-flex items-center gap-1.5 rounded-full bg-amber-400/15 px-3 py-1 text-sm font-semibold text-amber-700"
+                  >
+                    <Star size={14} aria-hidden="true" />
+                    {education.honors}
+                  </span>
+                )}
+
+                {education.achievements && (
+                  <ul id={`education-achievements-${index}`} className="space-y-2">
+                    {education.achievements.map((achievement, idx) => (
+                      <li key={achievement} id={`achievement-${index}-${idx}`} className="flex items-center gap-2 text-sm text-slate-600">
+                        <Award size={14} className="shrink-0 text-primary-600" aria-hidden="true" />
+                        {achievement}
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             </div>
-          ))}
-        </div>
-
-        {/* Academic Achievement Highlight */}
-        <div className="mt-12 bg-gradient-to-r from-primary-600 to-primary-800 rounded-2xl p-8 text-white text-center">
-          <h3 className="text-2xl font-bold mb-4">Academic Excellence</h3>
-          <p className="text-lg opacity-90 max-w-3xl mx-auto">
-            Strong foundation in business administration and technology management, 
-            complemented by specialized expertise in healthcare administration and human resource management.
-          </p>
-        </div>
+          </TiltCard>
+        ))}
       </div>
-    </section>
-  );
-};
+
+      <div className="glass-ink reveal mt-12 rounded-3xl p-8 text-center md:p-10">
+        <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-white/10 blur-2xl" aria-hidden="true" />
+        <h3 className="relative mb-4 text-2xl font-bold">Academic Excellence</h3>
+        <p className="relative mx-auto max-w-3xl text-lg text-white/85">
+          Strong foundation in business administration and technology management,
+          complemented by specialized expertise in healthcare administration and human resource management.
+        </p>
+      </div>
+    </div>
+  </section>
+);
 
 export default EducationSection;
