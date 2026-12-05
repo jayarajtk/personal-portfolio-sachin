@@ -6,12 +6,13 @@ export const PERSONAL_INFO = {
   phone: "+919544149718",
   linkedin: "linkedin.com/in/sachinlalcp",
   instagram: "instagram.com/its_sachinlal",
-  location: "Kochi, Kerala, India",
+  location: "Kerala, India",
   profileImage: "./assets/images/sachin-profile-pic.webp",
-  resumeFile: "/assets/resume/Sachin_2026.pdf" // Add actual resume file
+  // PUBLIC_URL prefix is needed because the site is served from /personal-portfolio-sachin/ on GitHub Pages
+  resumeFile: process.env.PUBLIC_URL + "/assets/resume/Sachin_2026.pdf"
 };
 
-export const PROFESSIONAL_SUMMARY = `Strategic professional who moved from banking operations into healthcare administration and HR education. Head of Faculty and Soft Skills Trainer at Placementor Academy, delivering soft skills, office administration, and digital marketing training across six branches and mentoring students in resume writing, LinkedIn optimization, and interview preparation. Combines analytical expertise with teaching excellence to bridge the gap between academic learning and industry requirements.`;
+export const PROFESSIONAL_SUMMARY = `Soft Skills Trainer and Personal Branding Mentor who turns students into confident, workplace-ready professionals. As Head of Faculty at Placementor Academy, leads training delivery and quality standards across six branches, coaching students in communication, interview preparation, resume writing, and LinkedIn personal branding. Brings 3+ years of frontline banking and finance experience and a background as Hospital Administration and HRM faculty, so his training is grounded in real workplace expectations, not just theory.`;
 
 export const WORK_EXPERIENCE = [
   {

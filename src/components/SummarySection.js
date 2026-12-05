@@ -19,7 +19,7 @@ const SummarySection = () => {
               <Briefcase className="text-primary-600" size={32} />
             </div>
             <h3 id="experience-title" className="text-xl font-semibold text-gray-900 mb-2">Experience</h3>
-            <p id="experience-desc" className="text-gray-600">4.5+ Years in Healthcare, Banking & Education</p>
+            <p id="experience-desc" className="text-gray-600">5+ Years in Training, Education & Banking</p>
           </div>
           
           <div id="summary-expertise" className="text-center">
@@ -27,7 +27,7 @@ const SummarySection = () => {
               <User className="text-primary-600" size={32} />
             </div>
             <h3 id="expertise-title" className="text-xl font-semibold text-gray-900 mb-2">Expertise</h3>
-            <p id="expertise-desc" className="text-gray-600">HR, Hospital Administration & Operations</p>
+            <p id="expertise-desc" className="text-gray-600">Soft Skills, Interview Coaching & Personal Branding</p>
           </div>
           
           <div id="summary-focus" className="text-center">
