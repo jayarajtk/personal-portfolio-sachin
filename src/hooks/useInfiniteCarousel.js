@@ -233,11 +233,18 @@ const useInfiniteCarousel = (count) => {
     [step]
   );
 
-  /** Click handler for a tile; ignored when the click ended a drag. */
+  /**
+   * Click handler for a tile; ignored when the click ended a drag. A side tile is brought to
+   * the centre; clicking the tile already in the centre calls `onCentredClick` instead.
+   */
   const onTileClick = useCallback(
-    (index) => {
+    (index, onCentredClick) => {
       if (suppressClick.current) {
         suppressClick.current = false;
+        return;
+      }
+      if (index === activeRef.current) {
+        onCentredClick?.();
         return;
       }
       focusTile(index);

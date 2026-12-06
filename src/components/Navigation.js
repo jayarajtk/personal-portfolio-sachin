@@ -72,13 +72,19 @@ const DesktopNav = ({ activeId }) => {
   const [indicator, setIndicator] = useState({ left: 0, width: 0 });
 
   useLayoutEffect(() => {
-    const measure = () => {
-      const el = itemRefs.current[activeId];
-      if (el) setIndicator({ left: el.offsetLeft, width: el.offsetWidth });
-    };
+    const el = itemRefs.current[activeId];
+    if (!el) return undefined;
+    const measure = () => setIndicator({ left: el.offsetLeft, width: el.offsetWidth });
     measure();
-    window.addEventListener('resize', measure);
-    return () => window.removeEventListener('resize', measure);
+    // Re-measure when the button's size changes: web fonts finishing loading, or the nav
+    // switching from hidden (phone) to shown (desktop).
+    if (typeof window.ResizeObserver !== 'function') {
+      window.addEventListener('resize', measure);
+      return () => window.removeEventListener('resize', measure);
+    }
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
   }, [activeId]);
 
   return (

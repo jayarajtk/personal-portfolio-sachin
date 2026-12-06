@@ -1,5 +1,6 @@
 import React from 'react';
 import HeroSection from './components/HeroSection';
+import ChapterOverview from './components/ChapterOverview';
 import SummarySection from './components/SummarySection';
 import ExperienceSection from './components/ExperienceSection';
 import EducationSection from './components/EducationSection';
@@ -23,6 +24,7 @@ function App() {
       <Navigation />
       <main>
         <HeroSection />
+        <ChapterOverview />
         <SummarySection />
         <ExperienceSection />
         <EducationSection />
