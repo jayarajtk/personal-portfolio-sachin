@@ -6,7 +6,7 @@ import EducationSection from './components/EducationSection';
 import FocusAreasSection from './components/FocusAreasSection';
 // import AchievementsSection from './components/AchievementsSection'; // Hidden for now
 import SkillsSection from './components/SkillsSection';
-// import GallerySection from './components/GallerySection'; // Hidden for now
+import GallerySection from './components/GallerySection';
 import ContactSection from './components/ContactSection';
 import Navigation from './components/Navigation';
 import AuroraBackground from './components/AuroraBackground';
@@ -29,7 +29,7 @@ function App() {
         <FocusAreasSection />
         {/* <AchievementsSection /> */}
         <SkillsSection />
-        {/* <GallerySection /> */}
+        <GallerySection />
         <ContactSection />
       </main>
       <footer className="px-4 pb-28 pt-6 md:pb-10">

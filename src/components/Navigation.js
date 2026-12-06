@@ -1,5 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Home, User, Briefcase, GraduationCap, Target, Sparkles, Mail, Download } from 'lucide-react';
+import { Home, User, Briefcase, GraduationCap, Target, Sparkles, Camera, Mail, Download } from 'lucide-react';
 import useActiveSection from '../hooks/useActiveSection';
 import downloadResume from '../utils/downloadResume';
 
@@ -10,6 +10,7 @@ export const NAV_ITEMS = [
   { id: 'education', label: 'Education', icon: GraduationCap },
   { id: 'focus-areas', label: 'Focus', icon: Target },
   { id: 'skills', label: 'Skills', icon: Sparkles },
+  { id: 'gallery', label: 'Gallery', icon: Camera },
   { id: 'contact', label: 'Contact', icon: Mail },
 ];
 
@@ -114,7 +115,7 @@ const DesktopNav = ({ activeId }) => {
 const MobileDock = ({ activeId }) => (
   <nav
     aria-label="Sections"
-    className="glass-strong fixed bottom-4 left-1/2 z-50 flex -translate-x-1/2 items-center gap-1 rounded-full p-1.5 md:hidden"
+    className="glass-strong fixed bottom-4 left-1/2 z-50 flex -translate-x-1/2 items-center gap-0.5 rounded-full p-1.5 min-[400px]:gap-1 md:hidden"
   >
     {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
       const active = id === activeId;
@@ -127,12 +128,13 @@ const MobileDock = ({ activeId }) => (
           aria-current={active ? 'true' : undefined}
           className={`flex h-11 items-center justify-center gap-1.5 rounded-full transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             active
-              ? 'bg-gradient-to-r from-primary-600 to-violet-600 px-3.5 text-white shadow-md shadow-primary-600/30'
-              : 'w-10 text-slate-600'
+              ? 'bg-gradient-to-r from-primary-600 to-violet-600 px-3 text-white shadow-md shadow-primary-600/30 min-[400px]:px-3.5'
+              : 'w-9 text-slate-600 min-[400px]:w-10'
           }`}
         >
           <Icon size={18} aria-hidden="true" />
-          {active && <span className="text-xs font-semibold">{label}</span>}
+          {/* Label only where there is room: 8 icons plus a label overflow phones under 400px wide */}
+          {active && <span className="hidden text-xs font-semibold min-[400px]:inline">{label}</span>}
         </button>
       );
     })}

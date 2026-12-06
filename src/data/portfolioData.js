@@ -178,12 +178,57 @@ export const FOCUS_AREAS = [
   }
 ];
 
-export const GALLERY_IMAGES = [
+// 3D gallery tiles. A tile with `image` shows that photo; the rest are highlight tiles
+// drawn from the resume. Add `image` (and `imagePosition`) to any tile to turn it into a photo.
+export const GALLERY_ITEMS = [
   {
-    id: 1,
-    src: process.env.PUBLIC_URL + "/assets/images/social/sachin-placement-drive.jpeg",
-    alt: "Placement Drive",
-    title: "Mega Placement Drive - Led & Interviewed Students"
+    id: "placement-drive",
+    tag: "Placement Drive",
+    title: "Mega Placement Drive",
+    description: "Led the drive and interviewed students for their first roles.",
+    image: process.env.PUBLIC_URL + "/assets/images/social/sachin-placement-drive.jpeg",
+    imagePosition: "62% 45%",
+    alt: "Sachin supervising students during a written test at the placement drive"
+  },
+  {
+    id: "head-of-faculty",
+    tag: "Placementor Academy",
+    title: "Head of Faculty",
+    description: "Promoted within three months to lead training quality across all six branches.",
+    icon: "Crown",
+    hue: "indigo"
+  },
+  {
+    id: "six-branches",
+    tag: "Training Network",
+    title: "6 Branches, One Standard",
+    description: "Soft skills, office administration and digital marketing training delivered across six branches.",
+    icon: "Building2",
+    hue: "sky"
+  },
+  {
+    id: "interview-coaching",
+    tag: "Career Coaching",
+    title: "Interview & Resume Coaching",
+    description: "Mock interviews, ATS resume writing and LinkedIn optimisation that turn hesitant candidates into confident communicators.",
+    icon: "Mic",
+    hue: "violet"
+  },
+  {
+    id: "healthcare-faculty",
+    tag: "Camerin · Kochi",
+    title: "Hospital Admin & HRM Faculty",
+    description: "Taught hospital administration and HR, with hands-on Life HIS hospital information system training.",
+    icon: "Stethoscope",
+    hue: "emerald"
+  },
+  {
+    id: "university-union",
+    tag: "CUSAT",
+    title: "University Union",
+    description: "Executive Member of the University Union, organising major campus events.",
+    icon: "Users",
+    hue: "rose"
   }
 ];
 
