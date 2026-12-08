@@ -1,13 +1,13 @@
 {
   "files": {
-    "main.css": "/personal-portfolio-sachin/static/css/main.f190b393.css",
-    "main.js": "/personal-portfolio-sachin/static/js/main.eb9b254a.js",
+    "main.css": "/personal-portfolio-sachin/static/css/main.15487109.css",
+    "main.js": "/personal-portfolio-sachin/static/js/main.1dcf3029.js",
     "index.html": "/personal-portfolio-sachin/index.html",
-    "main.f190b393.css.map": "/personal-portfolio-sachin/static/css/main.f190b393.css.map",
-    "main.eb9b254a.js.map": "/personal-portfolio-sachin/static/js/main.eb9b254a.js.map"
+    "main.15487109.css.map": "/personal-portfolio-sachin/static/css/main.15487109.css.map",
+    "main.1dcf3029.js.map": "/personal-portfolio-sachin/static/js/main.1dcf3029.js.map"
   },
   "entrypoints": [
-    "static/css/main.f190b393.css",
-    "static/js/main.eb9b254a.js"
+    "static/css/main.15487109.css",
+    "static/js/main.1dcf3029.js"
   ]
 }
