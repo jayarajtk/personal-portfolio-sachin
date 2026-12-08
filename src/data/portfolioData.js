@@ -15,12 +15,16 @@ export const PERSONAL_INFO = {
   resumeFile: process.env.PUBLIC_URL + "/assets/resume/Sachin_2026.pdf"
 };
 
-export const PROFESSIONAL_SUMMARY = `Soft Skills Trainer and Personal Branding Mentor who turns students into confident, workplace-ready professionals. As Head of Faculty at Placementor Academy, leads training delivery and quality standards across six branches, coaching students in communication, interview preparation, resume writing, and LinkedIn personal branding. Brings 3+ years of frontline banking and finance experience and a background as Hospital Administration and HRM faculty, so his training is grounded in real workplace expectations, not just theory.`;
+// Placementor Academy's branch network; update both together when it grows.
+export const BRANCH_COUNT = 7;
+const BRANCH_COUNT_WORD = "seven";
+
+export const PROFESSIONAL_SUMMARY = `Soft Skills Trainer and Personal Branding Mentor who turns students into confident, workplace-ready professionals. As Head of Faculty at Placementor Academy, leads training delivery and quality standards across ${BRANCH_COUNT_WORD} branches, coaching students in communication, interview preparation, resume writing, and LinkedIn personal branding. Brings 3+ years of frontline banking and finance experience and a background as Hospital Administration and HRM faculty, so his training is grounded in real workplace expectations, not just theory.`;
 
 // Floating badges around the hero portrait
 export const HERO_HIGHLIGHTS = [
   { icon: "Award", title: "Head of Faculty", subtitle: "Placementor Academy" },
-  { icon: "Users", title: "6 Branches", subtitle: "Training network" },
+  { icon: "Users", title: `${BRANCH_COUNT} Branches`, subtitle: "Training network" },
   { icon: "Mic", title: "Interview Coach", subtitle: "Resume & LinkedIn" }
 ];
 
@@ -31,7 +35,7 @@ export const WORK_EXPERIENCE = [
     period: "Apr 2026 – Present",
     responsibilities: [
       "Lead the faculty team at Placementor Academy",
-      "Deliver soft skills, office administration, and digital marketing training across six branches",
+      `Deliver soft skills, office administration, and digital marketing training across ${BRANCH_COUNT_WORD} branches`,
       "Design and facilitate industry-oriented sessions on communication, personality development, and workplace readiness",
       "Teach office administration and digital marketing fundamentals",
       "Mentor students in resume writing, LinkedIn profile optimization, interview preparation, and career development",
@@ -85,6 +89,7 @@ export const EDUCATION = [
     honors: "First Class Honors",
     achievements: [
       "Executive Member of University Union",
+      "Volunteered as Mess Secretary",
       "Leadership in community organizing and student governance"
     ]
   },
@@ -94,7 +99,6 @@ export const EDUCATION = [
     year: "2018",
     honors: "First Class Honors",
     achievements: [
-      "Volunteered as Mess Secretary",
       "Strong foundational leadership development"
     ]
   }
@@ -194,15 +198,15 @@ export const GALLERY_ITEMS = [
     id: "head-of-faculty",
     tag: "Placementor Academy",
     title: "Head of Faculty",
-    description: "Promoted within three months to lead training quality across all six branches.",
+    description: `Promoted within three months to lead training quality across all ${BRANCH_COUNT_WORD} branches.`,
     icon: "Crown",
     hue: "indigo"
   },
   {
-    id: "six-branches",
+    id: "branch-network",
     tag: "Training Network",
-    title: "6 Branches, One Standard",
-    description: "Soft skills, office administration and digital marketing training delivered across six branches.",
+    title: `${BRANCH_COUNT} Branches, One Standard`,
+    description: `Soft skills, office administration and digital marketing training delivered across ${BRANCH_COUNT_WORD} branches.`,
     icon: "Building2",
     hue: "sky"
   },

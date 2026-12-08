@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowRight, Briefcase, Camera, GraduationCap, Mail, Sparkles, Target, User } from 'lucide-react';
-import { EDUCATION, FOCUS_AREAS, GALLERY_ITEMS, SKILLS, WORK_EXPERIENCE } from '../data/portfolioData';
+import { BRANCH_COUNT, EDUCATION, FOCUS_AREAS, GALLERY_ITEMS, SKILLS, WORK_EXPERIENCE } from '../data/portfolioData';
 import SectionHeader from './SectionHeader';
 import Carousel3D, { TILE_HUES, padIndex } from './Carousel3D';
 
@@ -24,7 +24,7 @@ export const CHAPTERS = [
     hue: 'sky',
     fact: String(WORK_EXPERIENCE.length),
     factLabel: 'roles, from banking to faculty leadership',
-    headline: `${WORK_EXPERIENCE[0].title} · 6 branches`,
+    headline: `${WORK_EXPERIENCE[0].title} · ${BRANCH_COUNT} branches`,
   },
   {
     id: 'education',

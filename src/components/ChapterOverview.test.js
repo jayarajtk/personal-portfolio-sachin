@@ -1,6 +1,6 @@
 import React from 'react';
 import ChapterOverview, { CHAPTERS } from './ChapterOverview';
-import { SKILLS } from '../data/portfolioData';
+import { BRANCH_COUNT, HERO_HIGHLIGHTS, SKILLS } from '../data/portfolioData';
 import { render, act, mockReducedMotion } from '../testUtils';
 
 let sections;
@@ -33,6 +33,12 @@ test('has a card for every page section, with facts taken from the content', () 
   expect(tiles(container)).toHaveLength(CHAPTERS.length);
   expect(container.textContent).toContain(`${SKILLS.length}professional skills`);
   unmount();
+});
+
+test('branch count comes from the shared constant, not a hard-coded number', () => {
+  const experience = CHAPTERS.find(({ id }) => id === 'experience');
+  expect(experience.headline).toContain(`${BRANCH_COUNT} branches`);
+  expect(HERO_HIGHLIGHTS.map(({ title }) => title)).toContain(`${BRANCH_COUNT} Branches`);
 });
 
 test('the open button goes to the section of the front card', () => {
